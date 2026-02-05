@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portal Semilla</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f2ef;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    .screen {
+      display: none;
+      max-width: 600px;
+      margin: auto;
+    }
+    .active {
+      display: block;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      font-size: 16px;
+      background: #6b8e7d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+    select {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    .note {
+      font-size: 14px;
+      opacity: 0.8;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PANTALLA 1 – BIENVENIDA -->
+<div class="screen active" id="screen-welcome">
+  <h1>Portal Semilla</h1>
+  <h2>Ábrete a recibir</h2>
+  <p>
+    Un espacio consciente, energético y práctico para reconocer y liberar
+    bloqueos en el dinero.
+  </p>
+  <p>
+    No es para hacerlo perfecto.<br>
+    Es para hacerlo presente.
+  </p>
+  <button onclick="goTo('screen-prep')">Abrir el portal</button>
+</div>
+
+<!-- PANTALLA 2 – PREPARACIÓN -->
+<div class="screen" id="screen-prep">
+  <h2>Antes de comenzar</h2>
+  <p>
+    Elegí un momento de calma.<br>
+    Este portal se abre cuando hay disponibilidad interna.
+  </p>
+  <p class="note">
+    Música suave, cuencos, agua, piano o frecuencias 432 / 528 Hz.
+  </p>
+  <button onclick="goTo('screen-test')">
+    Realizar Test de Bloqueo Principal
+  </button>
+</div>
+
+<!-- PANTALLA 3 – TEST -->
+<div class="screen" id="screen-test">
+  <h2>Test inicial</h2>
+  <p>
+    Elegí un número del 1 al 23.<br>
+    No lo pienses demasiado.
+  </p>
+
+  <select id="numberSelect">
+    <option value="">Elegir número</option>
+    <script>
+      for (let i = 1; i <= 23; i++) {
+        document.write(`<option value="${i}">${i}</option>`);
+      }
+    </script>
+  </select>
+
+  <button onclick="reveal()">Revelar mi bloqueo</button>
+</div>
+
+<!-- PANTALLA 4 – RESULTADO -->
+<div class="screen" id="screen-result">
+  <h2 id="arcano-title"></h2>
+  <p id="arcano-text"></p>
+  <button onclick="goTo('screen-day1')">
+    Iniciar recorrido de 7 días
+  </button>
+</div>
+
+<!-- PANTALLA 5 – DÍA 1 -->
+<div class="screen" id="screen-day1">
+  <h2>Día 1 – Observación consciente</h2>
+  <p id="day1-block"></p>
+
+  <p><strong>Intención:</strong><br>
+    Reconocer cómo se manifiesta tu bloqueo elegido.
+  </p>
+
+  <p><strong>Práctica:</strong><br>
+    Observá pensamientos sobre dinero y sensaciones al recibir o cobrar.
+  </p>
+
+  <p><strong>Escritura:</strong></p>
+  <ul>
+    <li>¿Dónde veo hoy mi bloqueo en acción?</li>
+    <li>¿Qué situaciones lo activan?</li>
+  </ul>
+
+  <p><em>“Observar sin juzgar abre conciencia.”</em></p>
+
+  <button onclick="goTo('screen-close')">
+    Cerrar por hoy
+  </button>
+</div>
+
+<!-- PANTALLA FINAL -->
+<div class="screen" id="screen-close">
+  <h2>Proceso iniciado</h2>
+  <p>
+    Este portal no termina aquí.<br>
+    Lo que se ordena adentro, se acomoda afuera.
+  </p>
+  <button onclick="goTo('screen-welcome')">
+    Volver a comenzar
+  </button>
+</div>
+
+<script>
+  const arcanos = {
+    0: "El Mago – Duda sobre tu capacidad para materializar.",
+    1: "La Sacerdotisa – Intuición guardada, miedo a mostrarse.",
+    2: "La Emperatriz – Dar mucho sin recibir.",
+    3: "El Emperador – Control y rigidez.",
+    4: "El Hierofante – Creencias heredadas limitantes.",
+    5: "Los Enamorados – Indecisión y dispersión.",
+    6: "El Carro – Avanzar desde la exigencia.",
+    7: "La Justicia – Autoexigencia constante.",
+    8: "El Ermitaño – Aislamiento.",
+    9: "La Rueda – Inestabilidad cíclica.",
+    10: "La Fuerza – Contención del deseo.",
+    11: "El Colgado – Sacrificio como condición.",
+    12: "La Muerte – Resistencia al cierre.",
+    13: "La Templanza – Falta de dirección.",
+    14: "El Diablo – Culpa por desear más.",
+    15: "La Torre – Miedo a perder.",
+    16: "La Estrella – Confianza intermitente.",
+    17: "La Luna – Confusión.",
+    18: "El Sol – Temor a brillar.",
+    19: "El Juicio – Llamado postergado.",
+    20: "El Mundo – Límite para recibir en grande.",
+    22: "Yo Superior – Integración y liderazgo consciente."
+  };
+
+  let selectedNumber = null;
+
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function reveal() {
+    selectedNumber = document.getElementById("numberSelect").value;
+    if (!selectedNumber) return alert("Elegí un número");
+
+    document.getElementById("arcano-title").innerText =
+      "Tu número es " + selectedNumber;
+
+    document.getElementById("arcano-text").innerText =
+      arcanos[selectedNumber];
+
+    document.getElementById("day1-block").innerText =
+      "Bloqueo activo: " + arcanos[selectedNumber];
+
+    goTo("screen-result");
+  }
+</script>
+
+</body>
+</html>
